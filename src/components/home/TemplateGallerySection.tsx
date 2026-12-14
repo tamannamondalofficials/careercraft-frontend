@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ArrowRight, Sparkles, LayoutTemplate, Shield, Award } from "lucide-react";
 import { TEMPLATE_OPTIONS, TemplateOption } from "@/constants/templates";
+import { ResumePreview } from "@/components/resume/ResumePreview";
+import { EXECUTIVE_TEMPLATE_SAMPLE } from "@/constants/sampleCV";
 
 export function TemplateGallerySection() {
   const router = useRouter();
@@ -67,40 +69,19 @@ export function TemplateGallerySection() {
               className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all overflow-hidden flex flex-col group"
             >
               {/* Template Card Visual Preview Header */}
-              <div className="h-56 bg-gradient-to-br from-slate-100 to-slate-200 p-5 flex items-center justify-center relative overflow-hidden">
+              <div className="h-64 bg-gradient-to-br from-slate-100 to-slate-200 p-4 flex items-start justify-center relative overflow-hidden">
                 {template.badge && (
-                  <span className="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-600 text-white shadow-xs">
+                  <span className="absolute top-3 right-3 z-10 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-600 text-white shadow-xs">
                     {template.badge}
                   </span>
                 )}
 
-                {/* Scaled Mini-Paper Representation */}
-                <div className="w-44 h-56 bg-white shadow-md rounded-sm p-3 flex flex-col justify-between border border-slate-300 group-hover:scale-105 transition-transform duration-300 pointer-events-none">
-                  <div>
-                    {/* Header bar */}
-                    <div className="border-b border-slate-300 pb-1.5 mb-2">
-                      <div className="h-2.5 bg-slate-800 rounded-xs w-3/4 mb-1" />
-                      <div className="h-1.5 bg-indigo-500 rounded-xs w-1/2" />
-                    </div>
-                    {/* Fake lines for summary & experience */}
-                    <div className="space-y-1 mb-2">
-                      <div className="h-1 bg-slate-400 rounded-xs w-full" />
-                      <div className="h-1 bg-slate-300 rounded-xs w-5/6" />
-                    </div>
-                    <div className="space-y-1">
-                      <div className="h-1.5 bg-slate-700 rounded-xs w-1/3 mb-0.5" />
-                      <div className="h-1 bg-slate-300 rounded-xs w-full" />
-                      <div className="h-1 bg-slate-300 rounded-xs w-4/5" />
-                    </div>
-                  </div>
-                  <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
-                    <span className="text-[8px] font-mono text-slate-400 uppercase tracking-wider">
-                      {template.id}
-                    </span>
-                    <span className="text-[8px] text-emerald-600 font-bold">
-                      A4 Ready
-                    </span>
-                  </div>
+                {/* Scaled Live Template Preview */}
+                <div className="pointer-events-none select-none shadow-md rounded-sm overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                  <ResumePreview
+                    data={{ ...EXECUTIVE_TEMPLATE_SAMPLE, template: template.id }}
+                    scale={0.22}
+                  />
                 </div>
               </div>
 

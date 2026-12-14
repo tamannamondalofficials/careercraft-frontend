@@ -19,6 +19,7 @@ export const MinimalTemplate: React.FC<TemplateProps> = ({
   summaryVal,
   expList,
   eduList,
+  projList,
   skillsList,
 }) => {
   return (
@@ -129,6 +130,34 @@ export const MinimalTemplate: React.FC<TemplateProps> = ({
             ))}
           </div>
         </section>
+
+        {/* Projects */}
+        {projList.length > 0 && (
+          <section
+            onClick={() => onSelectSection?.('projects')}
+            className="mb-4 text-left cursor-pointer hover:bg-slate-50/50 rounded-lg p-2 -m-2 transition-colors"
+          >
+            <h3 className="text-xs font-bold text-gray-950 uppercase tracking-wider border-b border-gray-300 pb-1 mb-2">
+              PROJECTS
+            </h3>
+            <div className="flex flex-col gap-2">
+              {projList.map((proj, idx) => (
+                <div key={idx} className="text-xs text-left">
+                  <div className="flex justify-between items-baseline">
+                    <span className="font-bold text-gray-950">
+                      {proj.title}
+                      {proj.subtitle && <span className="font-normal text-gray-600 ml-1.5">| {proj.subtitle}</span>}
+                    </span>
+                    {proj.technologies && (
+                      <span className="text-[11px] font-mono text-gray-500">{proj.technologies}</span>
+                    )}
+                  </div>
+                  <p className="text-gray-700 mt-0.5 leading-relaxed">{proj.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Education */}
         <section

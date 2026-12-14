@@ -149,7 +149,10 @@ export const CompactTemplate: React.FC<TemplateProps> = ({
 
           {/* Projects */}
           {projList.length > 0 && (
-            <section className="mb-4">
+            <section
+              onClick={() => onSelectSection?.('projects')}
+              className="mb-4 rounded-lg p-1.5 -m-1.5 hover:bg-indigo-50/20 transition-colors cursor-pointer"
+            >
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b-2 border-slate-900 pb-1 mb-2">
                 Key Projects
               </h3>

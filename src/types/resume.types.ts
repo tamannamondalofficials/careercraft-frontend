@@ -45,7 +45,7 @@ export interface ResumeFormData {
   github_url: string;
   portfolio_url: string;
   title: string;
-  template: 'executive' | 'modern' | 'minimal' | 'elegant' | 'compact';
+  template: 'executive' | 'modern' | 'minimal' | 'elegant' | 'compact' | 'creative';
   status: string;
   experiences: Experience[];
   educations: Education[];

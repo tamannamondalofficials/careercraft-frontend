@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { LayoutTemplate, X, Check, CheckCircle2, Download, Layers } from 'lucide-react';
 import { TEMPLATE_OPTIONS } from '@/constants/templates';
-import { ResumeFormData } from '@/types/resume.types';
+import { ResumePreview } from '@/components/resume/ResumePreview';
+import { EXECUTIVE_TEMPLATE_SAMPLE } from '@/constants/sampleCV';
 
 interface TemplateGalleryModalProps {
   currentTemplate: string;
-  onSelectTemplate: (templateId: 'executive' | 'modern' | 'minimal' | 'elegant' | 'compact') => void;
+  onSelectTemplate: (templateId: 'executive' | 'modern' | 'minimal' | 'elegant' | 'compact' | 'creative') => void;
   onDownload: () => void;
   onClose: () => void;
 }
@@ -117,79 +118,12 @@ export const TemplateGalleryModal: React.FC<TemplateGalleryModalProps> = ({
                   onClick={() => onSelectTemplate(tpl.id)}
                   className="p-4 bg-slate-100/80 border-b border-gray-100 cursor-pointer flex flex-col items-center justify-center min-h-[140px] relative overflow-hidden"
                 >
-                  {tpl.id === 'executive' && (
-                    <div className="w-full max-w-[200px] bg-white rounded shadow-xs p-2.5 border border-slate-200 flex flex-col gap-1.5">
-                      <div className="h-2 w-24 bg-[#17365D] rounded-xs" />
-                      <div className="h-1 w-16 bg-[#365F91] rounded-xs" />
-                      <div className="h-0.5 w-full bg-slate-200" />
-                      <div className="flex gap-1">
-                        <div className="h-1 w-10 bg-slate-300 rounded-xs" />
-                        <div className="h-1 w-10 bg-slate-300 rounded-xs" />
-                        <div className="h-1 w-10 bg-slate-300 rounded-xs" />
-                      </div>
-                      <div className="h-1 w-full bg-slate-100 rounded-xs" />
-                      <div className="h-1 w-4/5 bg-slate-100 rounded-xs" />
-                    </div>
-                  )}
-
-                  {tpl.id === 'modern' && (
-                    <div className="w-full max-w-[200px] bg-white rounded shadow-xs p-2.5 border border-slate-200 flex flex-col gap-1.5">
-                      <div className="flex justify-between items-center">
-                        <div className="h-2.5 w-20 bg-indigo-600 rounded-xs" />
-                        <div className="h-2 w-10 bg-indigo-100 rounded-full" />
-                      </div>
-                      <div className="h-0.5 w-full bg-indigo-50" />
-                      <div className="flex gap-1 mt-0.5">
-                        <div className="h-1.5 w-8 bg-indigo-100 rounded-full" />
-                        <div className="h-1.5 w-8 bg-indigo-100 rounded-full" />
-                        <div className="h-1.5 w-8 bg-indigo-100 rounded-full" />
-                      </div>
-                      <div className="border-l-2 border-indigo-200 pl-1.5 flex flex-col gap-1 mt-0.5">
-                        <div className="h-1 w-full bg-slate-200 rounded-xs" />
-                        <div className="h-1 w-3/4 bg-slate-100 rounded-xs" />
-                      </div>
-                    </div>
-                  )}
-
-                  {tpl.id === 'minimal' && (
-                    <div className="w-full max-w-[200px] bg-white rounded shadow-xs p-2.5 border border-slate-200 flex flex-col gap-1.5 font-mono">
-                      <div className="flex justify-between">
-                        <div className="h-2 w-20 bg-slate-900 rounded-xs" />
-                        <div className="h-1 w-10 bg-slate-400 rounded-xs" />
-                      </div>
-                      <div className="h-0.5 w-full bg-slate-900" />
-                      <div className="h-1 w-16 bg-slate-600 rounded-xs" />
-                      <div className="h-1 w-full bg-slate-200 rounded-xs" />
-                      <div className="h-1 w-full bg-slate-200 rounded-xs" />
-                    </div>
-                  )}
-
-                  {tpl.id === 'elegant' && (
-                    <div className="w-full max-w-[200px] bg-white rounded shadow-xs p-2.5 border border-slate-200 flex flex-col items-center gap-1.5">
-                      <div className="h-2.5 w-24 bg-stone-800 rounded-xs" />
-                      <div className="h-1 w-16 bg-stone-400 rounded-xs" />
-                      <div className="h-0.5 w-full bg-stone-300" />
-                      <div className="h-1 w-full bg-stone-100 rounded-xs" />
-                      <div className="h-1 w-4/5 bg-stone-100 rounded-xs" />
-                    </div>
-                  )}
-
-                  {tpl.id === 'compact' && (
-                    <div className="w-full max-w-[200px] bg-white rounded shadow-xs border border-slate-200 flex overflow-hidden h-20">
-                      <div className="w-[35%] bg-slate-900 p-1.5 flex flex-col gap-1">
-                        <div className="h-1.5 w-full bg-white rounded-xs" />
-                        <div className="h-1 w-3/4 bg-indigo-400 rounded-xs" />
-                        <div className="h-1 w-full bg-slate-700 rounded-xs mt-1" />
-                        <div className="h-1 w-full bg-slate-700 rounded-xs" />
-                      </div>
-                      <div className="w-[65%] p-1.5 flex flex-col gap-1 bg-white">
-                        <div className="h-1.5 w-16 bg-slate-800 rounded-xs" />
-                        <div className="h-1 w-full bg-slate-100 rounded-xs" />
-                        <div className="h-1 w-full bg-slate-100 rounded-xs" />
-                        <div className="h-1 w-3/4 bg-slate-100 rounded-xs" />
-                      </div>
-                    </div>
-                  )}
+                  <div className="pointer-events-none select-none shadow-sm rounded-xs overflow-hidden max-h-28">
+                    <ResumePreview
+                      data={{ ...EXECUTIVE_TEMPLATE_SAMPLE, template: tpl.id }}
+                      scale={0.18}
+                    />
+                  </div>
                 </div>
 
                 {/* Template Details */}

@@ -18,6 +18,7 @@ export const ModernTemplate: React.FC<TemplateProps> = ({
   summaryVal,
   expList,
   eduList,
+  projList,
   skillsList,
 }) => {
   return (
@@ -108,6 +109,34 @@ export const ModernTemplate: React.FC<TemplateProps> = ({
             ))}
           </div>
         </section>
+
+        {/* Projects */}
+        {projList.length > 0 && (
+          <section
+            onClick={() => onSelectSection?.('projects')}
+            className="group relative mb-5 rounded-lg p-2 -m-2 hover:bg-indigo-50/20 transition-colors cursor-pointer text-left"
+          >
+            <h3 className="text-xs font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-2 mb-2">
+              <span className="w-2 h-2 rounded-full bg-indigo-600" /> Key Projects
+            </h3>
+            <div className="flex flex-col gap-2.5">
+              {projList.map((proj, idx) => (
+                <div key={idx} className="bg-gray-50/80 p-2.5 rounded-lg border border-gray-200/60 text-left">
+                  <div className="flex justify-between items-baseline">
+                    <span className="text-xs font-bold text-gray-900">
+                      {proj.title}
+                      {proj.subtitle && <span className="font-medium text-indigo-600 ml-1.5">| {proj.subtitle}</span>}
+                    </span>
+                    {proj.technologies && (
+                      <span className="text-[11px] text-indigo-700 font-medium">{proj.technologies}</span>
+                    )}
+                  </div>
+                  <p className="text-xs text-gray-600 mt-1 leading-relaxed">{proj.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Education */}
         <section

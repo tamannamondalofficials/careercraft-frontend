@@ -12,6 +12,7 @@ export const ElegantTemplate: React.FC<TemplateProps> = ({
   summaryVal,
   expList,
   eduList,
+  projList,
   skillsList,
 }) => {
   return (
@@ -93,6 +94,34 @@ export const ElegantTemplate: React.FC<TemplateProps> = ({
             {skillsList.join('  •  ')}
           </p>
         </section>
+
+        {/* Projects */}
+        {projList.length > 0 && (
+          <section
+            onClick={() => onSelectSection?.('projects')}
+            className="mb-4 text-left cursor-pointer"
+          >
+            <h3 className="text-xs font-bold text-stone-900 uppercase tracking-widest border-b border-stone-300 pb-0.5 mb-2 font-sans">
+              Selected Projects
+            </h3>
+            <div className="flex flex-col gap-2">
+              {projList.map((proj, idx) => (
+                <div key={idx} className="text-xs text-left">
+                  <div className="flex justify-between items-baseline">
+                    <span className="font-bold text-stone-900">
+                      {proj.title}
+                      {proj.subtitle && <span className="font-normal italic text-stone-600 ml-1.5">— {proj.subtitle}</span>}
+                    </span>
+                    {proj.technologies && (
+                      <span className="text-[11px] text-stone-500 font-sans">{proj.technologies}</span>
+                    )}
+                  </div>
+                  <p className="text-stone-800 mt-0.5 leading-relaxed">{proj.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Education */}
         <section

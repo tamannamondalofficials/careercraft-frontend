@@ -151,9 +151,11 @@ export default function EditorPage() {
     setIsSubmitting(true);
     setSubmitFeedback(null);
     try {
-      const res = await submitResume(formData);
-      const resumeId = res.id || res.resume_id || res.data?.id;
-      setSubmittedBackendId(resumeId);
+      // Backend API call commented out while backend is offline:
+      // const res = await submitResume(formData);
+      // const resumeId = res.id || res.resume_id || res.data?.id;
+      // setSubmittedBackendId(resumeId);
+      const resumeId = undefined;
 
       // Save version into Resume Store
       try {
@@ -172,9 +174,7 @@ export default function EditorPage() {
 
       setSubmitFeedback({
         type: 'success',
-        message: resumeId
-          ? `Resume successfully saved to backend database (ID: #${resumeId}) & added to your Resume Store!`
-          : 'Resume successfully submitted to backend database & added to your Resume Store!'
+        message: 'Resume saved locally to your Resume Store!'
       });
 
       // Show the ATS score modal report immediately after submit!

@@ -158,7 +158,10 @@ export const ExecutiveTemplate: React.FC<TemplateProps> = ({
 
         {/* Projects */}
         {projList.length > 0 && (
-          <section className="group relative mt-1 mb-3.5 break-inside-avoid rounded-lg p-2 -m-2 hover:bg-indigo-50/20 transition-colors text-left">
+          <section
+            onClick={() => onSelectSection?.('projects')}
+            className="group relative mt-1 mb-3.5 break-inside-avoid rounded-lg p-2 -m-2 hover:bg-indigo-50/20 transition-colors text-left cursor-pointer"
+          >
             <h3 className="text-xs font-bold text-[#17365D] uppercase tracking-wider border-b border-[#365F91]/40 pb-0.5 mb-2 flex items-center gap-1.5">
               PROJECTS
             </h3>

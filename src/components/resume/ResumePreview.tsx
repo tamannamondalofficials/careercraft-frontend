@@ -11,6 +11,7 @@ import {
   MinimalTemplate,
   ElegantTemplate,
   CompactTemplate,
+  CreativeTemplate,
   TemplateProps
 } from './templates';
 
@@ -185,6 +186,7 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({
             {template === 'minimal' && <MinimalTemplate {...templateProps} />}
             {template === 'elegant' && <ElegantTemplate {...templateProps} />}
             {template === 'compact' && <CompactTemplate {...templateProps} />}
+            {template === 'creative' && <CreativeTemplate {...templateProps} />}
           </div>
         </div>
       </div>

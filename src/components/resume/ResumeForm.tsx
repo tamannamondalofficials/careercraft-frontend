@@ -9,6 +9,7 @@ import {
   Briefcase, 
   GraduationCap, 
   Sparkles, 
+  FolderGit2,
   ArrowRight, 
   ArrowLeft, 
   Download,
@@ -23,12 +24,14 @@ import {
   ExperienceSection,
   EducationSection,
   SkillsSection,
+  ProjectsSection,
   defaultExperience,
-  defaultEducation
+  defaultEducation,
+  defaultProject
 } from './form';
 
-export { defaultExperience, defaultEducation };
-export type TabKey = 'personal' | 'summary' | 'experience' | 'education' | 'skills';
+export { defaultExperience, defaultEducation, defaultProject };
+export type TabKey = 'personal' | 'summary' | 'experience' | 'education' | 'projects' | 'skills';
 
 interface ResumeFormProps {
   formData: ResumeFormData;
@@ -46,6 +49,7 @@ const TABS: { key: TabKey; label: string; icon: React.ComponentType<{ size?: num
   { key: 'summary', label: 'Summary', icon: FileText },
   { key: 'experience', label: 'Experience', icon: Briefcase },
   { key: 'education', label: 'Education', icon: GraduationCap },
+  { key: 'projects', label: 'Projects', icon: FolderGit2 },
   { key: 'skills', label: 'Skills', icon: Sparkles },
 ];
 
@@ -68,6 +72,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({
   const isSummaryDone = Boolean(formData.professional_summary?.trim());
   const isExperienceDone = (formData.experiences || []).some(e => e.company_name?.trim() || e.job_title?.trim());
   const isEducationDone = (formData.educations || []).some(e => e.institution_name?.trim() || e.degree?.trim());
+  const isProjectsDone = (formData.projects || []).some(p => p.title?.trim() || p.description?.trim());
   
   const skillList = (formData.skills || '')
     .split(',')
@@ -75,7 +80,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({
     .filter(Boolean);
   const isSkillsDone = skillList.length > 0;
 
-  const completedSections = [isPersonalDone, isSummaryDone, isExperienceDone, isEducationDone, isSkillsDone].filter(Boolean).length;
+  const completedSections = [isPersonalDone, isSummaryDone, isExperienceDone, isEducationDone, isProjectsDone, isSkillsDone].filter(Boolean).length;
 
   const handleBasicChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -112,9 +117,9 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({
       {/* Progress & Live Tracker */}
       <div className="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col gap-2.5">
         <div className="flex items-center justify-between text-xs font-semibold text-gray-600">
-          <span>{completedSections} of 5 sections completed</span>
+          <span>{completedSections} of 6 sections completed</span>
           <div className="flex items-center gap-2">
-            <span className="text-indigo-600 font-bold">{Math.round((completedSections / 5) * 100)}%</span>
+            <span className="text-indigo-600 font-bold">{Math.round((completedSections / 6) * 100)}%</span>
             <button
               type="button"
               onClick={() => {
@@ -191,6 +196,9 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({
         )}
         {activeTab === 'education' && (
           <EducationSection formData={formData} setFormData={setFormData} onChange={handleBasicChange} />
+        )}
+        {activeTab === 'projects' && (
+          <ProjectsSection formData={formData} setFormData={setFormData} />
         )}
         {activeTab === 'skills' && (
           <SkillsSection formData={formData} setFormData={setFormData} />

@@ -1,5 +1,5 @@
 export interface TemplateOption {
-  id: 'executive' | 'modern' | 'minimal' | 'elegant' | 'compact';
+  id: 'executive' | 'modern' | 'minimal' | 'elegant' | 'compact' | 'creative';
   name: string;
   category: 'ats' | 'tech' | 'executive';
   badge: string;
@@ -53,5 +53,14 @@ export const TEMPLATE_OPTIONS: TemplateOption[] = [
     description: 'Dual-column layout with dark tech sidebar for skills/contact and high-density project showcase.',
     features: ['Slate sidebar for tech stack', 'High information density', 'Perfect for 1-page resumes'],
     accentColor: '#0F172A'
+  },
+  {
+    id: 'creative',
+    name: 'Creative Teal Split',
+    category: 'tech',
+    badge: 'New Design',
+    description: 'Bold teal banner header with a clean 2-column split for experience, projects, and skills.',
+    features: ['Teal banner header', '2-column split layout', 'Dedicated projects & skills sidebar'],
+    accentColor: '#0F766E'
   }
 ];
